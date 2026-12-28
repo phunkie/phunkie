@@ -16,5 +16,6 @@ $rules = [
 $config = new Config();
 
 return $config
+  ->setUnsupportedPhpVersionAllowed(true)
   ->setRules($rules)
   ->setFinder($finder);

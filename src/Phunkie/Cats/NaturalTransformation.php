@@ -2,6 +2,7 @@
 
 namespace Phunkie\Cats;
 
+use function Phunkie\Functions\show\showObjectId;
 use function Phunkie\Functions\type\normaliseType;
 use Phunkie\Types\Kind;
 
@@ -67,7 +68,7 @@ class NaturalTransformation
      */
     public function toString(): string
     {
-        return "NaturalTransformation" . "@" . substr(ltrim(spl_object_hash($this), "0"), 0, 8);
+        return "NaturalTransformation" . "@" . showObjectId($this);
     }
 
     /**

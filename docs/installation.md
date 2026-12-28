@@ -3,7 +3,7 @@
 ## Requirements
 
 Phunkie requires:
-- PHP 8.1 or higher
+- PHP 8.2 to 8.6
 - Composer
 
 ## Installation via Composer

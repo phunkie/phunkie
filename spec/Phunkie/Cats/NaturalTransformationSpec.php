@@ -27,4 +27,12 @@ class NaturalTransformationSpec extends TestCase
         $this->assertTrue(usesTrait($nt, Show::class));
         $this->assertEquals("~>[Option, ImmList]", $nt->showType());
     }
+
+    #[Test]
+    public function it_is_identified_by_its_object_id()
+    {
+        $nt = new NaturalTransformation(optionToList);
+
+        $this->assertMatchesRegularExpression('/^NaturalTransformation@[0-9a-f]{8}$/', $nt->toString());
+    }
 }

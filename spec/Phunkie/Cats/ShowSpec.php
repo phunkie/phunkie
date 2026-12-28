@@ -155,7 +155,7 @@ class ShowSpec extends TestCase
 
     private function hash($object)
     {
-        return substr(ltrim(spl_object_hash($object), "0"), 0, 8);
+        return str_pad(dechex(spl_object_id($object)), 8, '0');
     }
 }
 

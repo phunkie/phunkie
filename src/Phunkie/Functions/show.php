@@ -75,19 +75,27 @@ namespace Phunkie\Functions\show {
         is_showable($value) => $value->show(),
         is_object($value) && method_exists($value, '__toString') && !(new \ReflectionClass($value))->isAnonymous() =>
             $value instanceof \Throwable ? get_class($value) . "(" . $value->getMessage() . ")" : (string)$value,
-        is_double($value), is_float($value) => ($value == floor($value)) ? sprintf("%.01f", $value) : $value,
+        is_float($value) => ($value == floor($value)) ? sprintf("%.01f", $value) : $value,
         is_string($value) => $value == "\n" ? $value : '"' . $value . '"',
-        is_int($value), is_long($value) => $value,
+        is_int($value) => $value,
         is_resource($value) => (string)$value,
         is_bool($value) => $value ? 'true' : 'false',
         is_null($value) => 'null',
         is_array($value) => showArrayValue($value),
         is_object($value) && (new \ReflectionClass($value))->isAnonymous() =>
-            get_parent_class($value) === false ? "Anonymous@" . substr(ltrim(spl_object_hash($value), "0"), 0, 8) :
-                "Anonymous < " . get_parent_class($value) . "@" . substr(ltrim(spl_object_hash($value), "0"), 0, 8),
+            get_parent_class($value) === false ? "Anonymous@" . showObjectId($value) :
+                "Anonymous < " . get_parent_class($value) . "@" . showObjectId($value),
         is_callable($value) => "<function>",
-        is_object($value) => get_class($value) . "@" . substr(ltrim(spl_object_hash($value), "0"), 0, 8),
+        is_object($value) => get_class($value) . "@" . showObjectId($value),
         default => $value};
+    }
+
+    /**
+     * Shows the identity of an object as eight hexadecimal digits.
+     */
+    function showObjectId(object $value): string
+    {
+        return str_pad(dechex(spl_object_id($value)), 8, '0');
     }
 
     /**
