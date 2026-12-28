@@ -17,6 +17,7 @@ const Option = 'Option';
 const ImmList = 'ImmList';
 const ImmSet = 'ImmSet';
 const Function1 = 'Function1';
-const _ = "Phunkie@Reserverd@Constant@_";
+// PHP 8.6 deprecates defining "_", not reading it.
+@define('_', "Phunkie@Reserverd@Constant@_");
 const None = 'Phunkie@Reserverd@Constant@None';
 const Nil = 'Phunkie@Reserverd@Constant@Nil';

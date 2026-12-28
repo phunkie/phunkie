@@ -220,7 +220,7 @@ final class Function1 implements Kind, Monad
                 is_object($arg) ? (
                     method_exists($arg, '__toString') ?
                         (string)$arg :
-                        spl_object_hash($arg)
+                        'object#' . spl_object_id($arg)
                 ) : serialize($arg)
             );
 

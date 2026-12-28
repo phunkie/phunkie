@@ -632,6 +632,17 @@ class Function1Spec extends TestCase
         $this->assertEquals(1, $callCount);
     }
 
+    #[Test]
+    public function memoization_tells_an_object_from_the_integer_that_identifies_it()
+    {
+        $memoized = Function1(fn($x) => get_debug_type($x))->memoize();
+        $object = new \stdClass();
+
+        $this->assertEquals("stdClass", $memoized($object));
+        $this->assertEquals("stdClass", $memoized($object));
+        $this->assertEquals("int", $memoized(spl_object_id($object)));
+    }
+
     // =========================================================================
     // TYPE SAFETY
     // =========================================================================
